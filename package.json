@@ -1,0 +1,55 @@
+{
+    "name"        : "codealignment-vscode",
+    "displayName" : "Code Alignment",
+    "description" : "Code Alignment for Visual Studio Code & Cursor. Align code vertically by equals, spaces, quotes, regex, and more. Port of the Visual Studio extension.",
+    "version"     : "0.0.1",
+    "publisher"   : "cpmcgrath",
+    "engines"     : { "vscode": "^1.60.0" },
+    "categories"  : [ "Formatters" ],
+    "keywords"    : [ "align", "alignment", "formatting", "cursor", "vscode" ],
+    "repository": { "type": "git", "url": "https://github.com/cpmcgrath/codealignment-vscode" },
+    "icon"        : "images/CodeAlignment.png",
+    "activationEvents": [
+        "onCommand:codealignment.alignbystring",
+        "onCommand:codealignment.alignbyequals",
+        "onCommand:codealignment.alignbyequalsfromcaret",
+        "onCommand:codealignment.alignbyperiod",
+        "onCommand:codealignment.alignbyquote",
+        "onCommand:codealignment.alignbyquotefromcaret",
+        "onCommand:codealignment.alignbyregex",
+        "onCommand:codealignment.alignbyspace"
+    ],
+    "main": "./out/extension",
+    "contributes": {
+        "commands": [
+            { "command": "codealignment.alignbystring", "title"  : "Align by string (Code Alignment)" },
+            { "command": "codealignment.alignbyequals", "title"  : "Align by equals (Code Alignment)" },
+            { "command": "codealignment.alignbyequalsfromcaret", "title": "Align by equals from caret (Code Alignment)" },
+            { "command": "codealignment.alignbyperiod", "title"  : "Align by period (Code Alignment)" },
+            { "command": "codealignment.alignbyquote",  "title"  : "Align by quote (Code Alignment)" },
+            { "command": "codealignment.alignbyquotefromcaret", "title": "Align by quote from caret (Code Alignment)" },
+            { "command": "codealignment.alignbyregex",  "title"  : "Align by regex (Code Alignment)" },
+            { "command": "codealignment.alignbyspace",  "title"  : "Align by space (Code Alignment)" }
+        ],
+        "keybindings" : [
+            { "command": "codealignment.alignbystring",          "key": "ctrl+shift+=",        "mac": "cmd+shift+=",       "when": "editorTextFocus"},
+            { "command": "codealignment.alignbyequals",          "key": "ctrl+= ctrl+=",       "mac": "cmd+= cmd+=",       "when": "editorTextFocus"},
+            { "command": "codealignment.alignbyequalsfromcaret", "key": "ctrl+= ctrl+shift+=", "mac": "cmd+= cmd+shift+=", "when": "editorTextFocus"},
+            { "command": "codealignment.alignbyperiod",          "key": "ctrl+= ctrl+.",       "mac": "cmd+= cmd+.",       "when": "editorTextFocus"},
+            { "command": "codealignment.alignbyquote",           "key": "ctrl+= ctrl+'",       "mac": "cmd+= cmd+'",       "when": "editorTextFocus"},
+            { "command": "codealignment.alignbyquotefromcaret",  "key": "ctrl+= ctrl+shift+'", "mac": "cmd+= cmd+shift+'", "when": "editorTextFocus"},
+            { "command": "codealignment.alignbyspace",           "key": "ctrl+= ctrl+space",   "mac": "cmd+= cmd+space",   "when": "editorTextFocus"}
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish" : "npm run compile",
+        "compile"           : "npx tsc -p ./",
+        "watch"             : "npx tsc -watch -p ./",
+        "test"              : "npm run compile"
+    },
+    "devDependencies": {
+        "typescript"    :       "^5.0.0",
+        "@types/vscode" :       "^1.60.0",
+        "@types/node"   :       "^18.0.0"
+    }
+}
